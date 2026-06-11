@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ofertas de trabajo</title>
+</head>
+<body>
+    <h1>Ofertas disponibles</h1>
+<ul>
+    {% for oferta in ofertas %}
+        <li>
+            <strong>{{ oferta.titulo }}</strong> - {{ oferta.modalidad }} - {{ oferta.ubicacion }}  
+            <br>{{ oferta.descripcion|truncatewords:20 }}
+            <br><a href="{% url 'postularse' oferta.id %}">Postularme</a>
+            <a href="{% url 'ver_analisis' %}">Ver análisis IA</a>
+
+        </li>
+    {% empty %}
+        <li>No hay ofertas disponibles en este momento.</li>
+    {% endfor %}
+</ul>
+
+
+
+    <a href="{% url 'home_candidato' %}">Volver al panel</a>
+</body>
+</html>

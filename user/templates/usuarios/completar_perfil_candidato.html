@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel del Candidato</title>
+</head>
+<body>
+    <h1>Bienvenido, {{ usuario.username }}</h1>
+
+    <div>
+        <h2>Información del perfil</h2>
+        <p><strong>Ciudad:</strong> {{ perfil.ciudad|default:"No registrada" }}</p>
+        <p><strong>Teléfono:</strong> {{ perfil.telefono|default:"No registrado" }}</p>
+        <p><strong>Empresa:</strong> {{ perfil.empresa|default:"N/A" }}</p>
+        <a href="{% url 'editar_perfil' %}">Editar perfil</a>
+        <br>
+        <a href="{% url 'logout' %}">Cerrar sesión</a>
+    </div>
+
+    <hr>
+
+    <div>
+        <h2>Ofertas disponibles</h2>
+
+        {% if ofertas %}
+            {% for oferta in ofertas %}
+                <div>
+                    <h3>{{ oferta.titulo }}</h3>
+                    <p>{{ oferta.descripcion }}</p>
+                    <p><strong>Salario:</strong> {{ oferta.salario }}</p>
+                    <p><strong>Modalidad:</strong> {{ oferta.modalidad }}</p>
+
+                    <form method="POST" action="{% url 'postular_oferta' oferta.id %}">
+                        {% csrf_token %}
+                        <button type="submit">Postularme</button>
+                    </form>
+                </div>
+                <hr>
+            {% endfor %}
+        {% else %}
+            <p>No hay ofertas disponibles por el momento.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

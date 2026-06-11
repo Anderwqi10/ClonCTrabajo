@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crear oferta</title>
+</head>
+<body>
+    <h1>Publicar nueva oferta de trabajo</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Publicar</button>
+    </form>
+
+    <a href="{% url 'home_empleador' %}">Volver al panel</a>
+</body>
+</html>

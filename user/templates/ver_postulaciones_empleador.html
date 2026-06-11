@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Postulaciones Recibidas</title>
+</head>
+<body>
+    <h1>Postulaciones Recibidas</h1>
+    
+    {% for oferta in ofertas %}
+        <h2>{{ oferta.titulo }}</h2>
+        <p><strong>{{ oferta.postulaciones.count }} postulante(s)</strong></p>
+        
+        <ul>
+            {% for p in oferta.postulaciones.all %}
+                <li>
+                    <strong>Candidato:</strong> {{ p.candidato.username }}<br>
+                    <strong>Postulado:</strong> {{ p.fecha_postulacion|date:"d/m/Y H:i" }}<br>
+
+                    {% if p.candidato and p.candidato.id %}
+                        <button onclick="window.location.href='{% url 'ver_perfil_candidato' p.candidato.id %}'">Ver Perfil</button>
+                        <button onclick="window.location.href='{% url 'contactar_candidato' p.candidato.id %}'">Contactar</button>
+                        <button onclick="window.location.href='{% url 'ver_conversacion' p.candidato.id %}'">Ver conversación</button>
+                    {% else %}
+                        <em>Este candidato ya no existe.</em>
+                    {% endif %}
+                </li>
+            {% empty %}
+                <li>No hay postulaciones aún para esta oferta.</li>
+            {% endfor %}
+        </ul>
+    {% endfor %}
+
+    <p><a href="{% url 'home_empleador' %}">Volver al panel</a></p>
+</body>
+</html>

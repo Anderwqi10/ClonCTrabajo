@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Perfil de {{ candidato.username }}</title>
+</head>
+<body>
+    <h1>Perfil de {{ candidato.username }}</h1>
+
+    {% if perfil %}
+        <p><strong>Ciudad:</strong> {{ perfil.ciudad }}</p>
+        <p><strong>Teléfono:</strong> {{ perfil.telefono }}</p>
+    {% endif %}
+
+    {% if perfil_candidato %}
+        <p><strong>Descripción:</strong> {{ perfil_candidato.descripcion }}</p>
+        <p><strong>Experiencia:</strong> {{ perfil_candidato.experiencia }}</p>
+        <p><strong>Ubicación:</strong> {{ perfil_candidato.ubicacion }}</p>
+        <p><strong>Disponibilidad:</strong> {{ perfil_candidato.disponibilidad }}</p>
+
+        {% if perfil_candidato.curriculum %}
+            <p><strong>Currículum:</strong> 
+                <a href="{{ perfil_candidato.curriculum.url }}" target="_blank">Ver PDF</a>
+            </p>
+        {% endif %}
+    {% endif %}
+
+    <a href="{% url 'contactar_candidato' candidato.id %}">Contactar Candidato</a>
+    <br>
+    <a href="{% url 'ver_postulaciones_empleador' %}">Volver</a>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inicio - Candidato</title>
+</head>
+<body>
+    <h1>Bienvenido, {{ usuario.username }}</h1>
+    <h2>Panel del Candidato</h2>
+
+    <div style="float: right; border: 1px solid #ccc; padding: 10px;">
+        
+        {% if perfil.perfil_candidato %}
+             <p><strong>Teléfono:</strong> {{ perfil.perfil_candidato.telefono }}</p>
+            <p><strong>Descripción:</strong> {{ perfil.perfil_candidato.descripcion }}</p>
+            <p><strong>Experiencia:</strong> {{ perfil.perfil_candidato.experiencia }}</p>
+            <p><strong>Ubicación:</strong> {{ perfil.perfil_candidato.ubicacion }}</p>
+            <p><strong>Disponibilidad:</strong> {{ perfil.perfil_candidato.disponibilidad }}</p>
+            {% if perfil.perfil_candidato.curriculum %}
+        <p><strong>Currículum:</strong> 
+            <a href="{{ perfil.perfil_candidato.curriculum.url }}" target="_blank">Ver PDF</a>
+        </p>
+{% else %}
+    <p>No has subido tu currículum todavía.</p>
+{% endif %}
+        {% endif %}
+        <a href="{% url 'editar_perfil_candidato' %}">Editar perfil</a>
+    </div>
+
+    
+
+
+    <p>Aquí podrás postularte a ofertas y gestionar tu perfil profesional.</p>
+
+    <a href="{% url 'logout' %}">Cerrar sesión</a>
+    <a href="{% url 'ver_ofertas' %}">Ver ofertas disponibles</a>
+    <a href="{% url 'mis_postulaciones' %}" class="button">Ver mis Postulaciones</a>
+    
+ 
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Editar Perfil del Candidato</title>
+</head>
+<body>
+    <h2>Editar Perfil de {{ usuario.username }}</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Guardar cambios</button>
+    </form>
+
+    <a href="{% url 'home_candidato' %}">Volver</a>
+</body>
+</html>

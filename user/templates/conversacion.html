@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Conversación con {{ receptor.username }}</title>
+</head>
+<body>
+    <h1>Conversación con {{ receptor.username }}</h1>
+
+    {% for mensaje in mensajes %}
+        <p><strong>{{ mensaje.emisor.username }}:</strong> {{ mensaje.contenido }} <em>({{ mensaje.fecha_envio|date:"d/m/Y H:i" }})</em></p>
+    {% empty %}
+        <p>No hay mensajes todavía.</p>
+    {% endfor %}
+
+    <form method="post">
+        {% csrf_token %}
+        <textarea name="contenido" rows="3" cols="50" placeholder="Escribe tu mensaje aquí..."></textarea><br>
+        <button type="submit">Enviar</button>
+    </form>
+
+    <p><a href="javascript:history.back()">Volver</a></p>
+</body>
+</html>

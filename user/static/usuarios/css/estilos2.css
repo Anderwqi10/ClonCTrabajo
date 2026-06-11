@@ -1,0 +1,31 @@
+body {
+    background: linear-gradient(135deg, #007bff, #00c6ff);
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.login-box {
+    background: #fff;
+    padding: 40px 50px;
+    border-radius: 20px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+    width: 380px;
+    text-align: center;
+}
+
+.logo-img {
+    width: 100px;
+    height: auto;
+    margin-bottom: 1
+}

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Análisis de tu perfil</title>
+</head>
+<body>
+
+    <h1>Análisis de tu Perfil</h1>
+
+    <hr>
+
+    <h3>Resultado del análisis</h3>
+
+    {% if analisis %}
+        <p>{{ analisis }}</p>
+    {% else %}
+        <p>No se pudo generar el análisis.</p>
+    {% endif %}
+
+    <hr>
+
+    <a href="{% url 'home_candidato' %}">Volver al panel del candidato</a>
+
+</body>
+</html>

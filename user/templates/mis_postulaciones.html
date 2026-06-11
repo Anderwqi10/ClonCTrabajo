@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head><title>Mis Postulaciones</title></head>
+<body>
+    <h2>Mis Postulaciones</h2>
+    {% if postulaciones %}
+        <ul>
+            {% for postulacion in postulaciones %}
+                <li>
+                    <strong>Oferta:</strong> {{ postulacion.oferta.titulo }}<br>
+                    <strong>Empleador:</strong> {{ postulacion.oferta.empleador.username }}<br>
+                    <a href="{% url 'ver_conversacion' postulacion.oferta.empleador.id %}">
+                        Ver conversación con {{ postulacion.oferta.empleador.username }}
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No te has postulado a ninguna oferta todavía.</p>
+    {% endif %}
+
+    <a href="{% url 'home_candidato' %}">Volver al inicio</a>
+</body>
+</html>

@@ -1,0 +1,84 @@
+body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #005bea, #00c6ff);
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: rgba(0, 0, 0, 0.25);
+            text-align: center;
+            padding: 25px;
+            font-size: 1.8em;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 50px auto;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.1em;
+        }
+
+        .info-box {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 25px;
+        }
+
+        .rol-box {
+            background-color: rgba(255, 255, 255, 0.25);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+            font-weight: bold;
+            text-align: left;
+        }
+
+        .rol-empresa {
+            border-left: 8px solid #ffcc00;
+        }
+
+        .rol-candidato {
+            border-left: 8px solid #00ff88;
+        }
+
+        a.boton {
+            display: inline-block;
+            background-color: #fff;
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 12px 20px;
+            border-radius: 30px;
+            margin-top: 25px;
+            transition: all 0.3s ease;
+        }
+
+        a.boton:hover {
+            background-color: #007bff;
+            color: white;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+            color: rgba(255,255,255,0.8);
+            margin-top: 40px;
+        }

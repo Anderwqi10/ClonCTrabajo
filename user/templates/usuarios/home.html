@@ -1,0 +1,69 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio - {{ user.username }}</title>
+    <link rel="stylesheet" href="{% static 'usuarios/css/estilos4.css' %}">
+
+
+</head>
+<body>
+
+<header>
+    Bienvenido a <strong>EmpleaLive</strong> — Tu portal de oportunidades laborales
+</header>
+
+<main>
+    <h1>Hola, {{ user.username }} 👋</h1>
+    <p>Has iniciado sesión correctamente.</p>
+
+    <div class="info-box">
+        <p><strong>ID:</strong> {{ user.id }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Miembro desde:</strong> {{ user.date_joined|date:"d/m/Y" }}</p>
+    </div>
+
+    {% if user.is_superuser %}
+        <div class="rol-box rol-empresa">
+            <h2>👑 Administrador</h2>
+            <p>Desde aquí puedes gestionar usuarios, ofertas y la base de datos general del sistema.</p>
+            <a href="/admin/" class="boton">Panel de administración</a>
+        </div>
+
+    {% elif user.groups.all.0.name == "Empleadores" %}
+        <div class="rol-box rol-empresa">
+            <h2>🏢 Panel del Empleador</h2>
+            <p>Publica ofertas de empleo, revisa hojas de vida y gestiona tus procesos de selección.</p>
+            <a href="#" class="boton">📄 Publicar oferta</a>
+            <a href="#" class="boton">👀 Ver candidatos</a>
+            <a href="#" class="boton">⚙️ Configurar empresa</a>
+        </div>
+
+    {% elif user.groups.all.0.name == "Candidatos" %}
+        <div class="rol-box rol-candidato">
+            <h2>👷 Panel del Candidato</h2>
+            <p>Explora ofertas laborales, sube tu hoja de vida y postúlate con un solo clic.</p>
+            <a href="#" class="boton">🔍 Buscar empleos</a>
+            <a href="#" class="boton">📄 Mi hoja de vida</a>
+            <a href="#" class="boton">💬 Mis postulaciones</a>
+        </div>
+
+    {% else %}
+        <div class="rol-box">
+            <h2>👤 Usuario sin rol asignado</h2>
+            <p>No se ha detectado un rol (Candidato o Empleador). Contacta con el administrador para actualizar tu perfil.</p>
+        </div>
+    {% endif %}
+
+    <a href="{% url 'logout' %}" class="boton">Cerrar sesión</a>
+</main>
+
+<footer>
+    &copy; {{ now|date:"Y" }} EmpleaLive — Todos los derechos reservados.
+</footer>
+
+</body>
+</html>

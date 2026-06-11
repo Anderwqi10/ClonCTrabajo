@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Conversación con {{ receptor.username }}</title>
+</head>
+<body>
+    <h2>Conversación con {{ receptor.username }}</h2>
+
+    {% if mensajes %}
+        {% for mensaje in mensajes %}
+            {% if mensaje.emisor == user %}
+                <p><strong>Tú:</strong> {{ mensaje.contenido }} ({{ mensaje.fecha_envio|date:"d/m/Y H:i" }})</p>
+            {% else %}
+                <p><strong>{{ mensaje.emisor.username }}:</strong> {{ mensaje.contenido }} ({{ mensaje.fecha_envio|date:"d/m/Y H:i" }})</p>
+            {% endif %}
+        {% endfor %}
+    {% else %}
+        <p>No hay mensajes aún.</p>
+    {% endif %}
+
+    <hr>
+
+    <form method="POST">
+        {% csrf_token %}
+        <label for="contenido">Escribe un mensaje:</label><br>
+        <input type="text" id="contenido" name="contenido" required><br><br>
+        <button type="submit">Enviar</button>
+    </form>
+
+    <p><a href="{% url 'home_candidato' %}">Volver al inicio</a></p>
+</body>
+</html>

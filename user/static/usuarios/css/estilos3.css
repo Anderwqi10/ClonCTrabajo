@@ -1,0 +1,61 @@
+body {
+            background: linear-gradient(135deg, #00416a, #e4e5e6);
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 50px 0;
+            margin: 0;
+        }
+
+        .card {
+            border-radius: 20px;
+            box-shadow: 0px 6px 25px rgba(0, 0, 0, 0.15);
+            padding: 30px;
+            background-color: white;
+            max-width: 700px;
+            width: 90%;
+            margin-bottom: 30px;
+            animation: fadeIn 0.7s ease-in-out;
+        }
+
+        h1, h2 {
+            color: #00416a;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .btn-primary {
+            background-color: #00416a;
+            border: none;
+            border-radius: 12px;
+            padding: 10px 20px;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #002b45;
+        }
+
+        .table {
+            border-radius: 12px;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .table th {
+            background-color: #00416a;
+            color: white;
+        }
+
+        .table td {
+            vertical-align: middle;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Contactar a {{ candidato.username }}</title>
+</head>
+<body>
+    <h1>Enviar mensaje a {{ candidato.username }}</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        <textarea name="contenido" rows="5" cols="60" placeholder="Escribe tu mensaje..."></textarea><br><br>
+        <button type="submit">Enviar</button>
+    </form>
+
+    <a href="{% url 'ver_perfil_candidato' candidato.id %}">Volver al perfil</a>
+</body>
+</html>

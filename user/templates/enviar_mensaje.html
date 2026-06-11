@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Enviar mensaje</title>
+</head>
+<body>
+    <h2>Enviar mensaje a {{ receptor.username }}</h2>
+    <form method="post">
+        {% csrf_token %}
+        <textarea name="contenido" rows="4" cols="50" placeholder="Escribe tu mensaje aquí..."></textarea><br>
+        <button type="submit">Enviar</button>
+    </form>
+    <a href="{% url 'ver_conversacion' receptor.id %}">Ver conversación</a>
+</body>
+</html>
